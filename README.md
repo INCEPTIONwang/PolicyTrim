@@ -1,9 +1,11 @@
 <div align="center">
   <h1>PolicyTrim: Boosting Intrinsic Policy Efficiency of Vision-Language-Action Models</h1>
+  <h3><a href="https://eccv.ecva.net/virtual/2026/poster/3170">ECCV 2026</a></h3>
 </div>
 
 <div align="center">
 
+[![ECCV 2026](https://img.shields.io/badge/ECCV-2026-24478f.svg)](https://eccv.ecva.net/virtual/2026/poster/3170)
 [![arXiv](https://img.shields.io/badge/arXiv-2606.22540-b31b1b.svg)](https://arxiv.org/pdf/2606.22540)
 [![Hugging Face](https://img.shields.io/badge/Hugging%20Face-PolicyTrim-ffcc4d.svg)](https://huggingface.co/INCEPTIONwang/PolicyTrim)
 [![Project Page](https://img.shields.io/badge/Project-Page-blue.svg)](https://inceptionwang.github.io/PolicyTrim/)
@@ -17,9 +19,11 @@ Xianghui Wang<sup>*</sup>, Feng Chen<sup>*</sup>, Wenbo Zhang, Hua Yan, Zixuan W
 
 <sup>*</sup>Co-first authors · <sup>†</sup>Project lead · <sup>‡</sup>Corresponding author
 
+[Overview](#-overview) · [Training Workflow](#-two-stage-training-workflow) · [Installation](#-installation) · [Quick Start](#-quick-start) · [Citation](#-citation)
+
 </div>
 
-## Overview
+## 📖 Overview
 
 This repository contains the implementation of **PolicyTrim: Boosting Intrinsic Policy Efficiency of Vision-Language-Action Models**.
 
@@ -34,7 +38,7 @@ PolicyTrim is a two-stage RL post-training framework. It first extends the relia
   <img src="overview_01.png" alt="PolicyTrim overview" width="1200"/>
 </div>
 
-## Repository Scope
+## 📦 Repository Scope
 
 The codebase is built on the RLinf embodied RL stack and contains:
 
@@ -43,7 +47,7 @@ The codebase is built on the RLinf embodied RL stack and contains:
 - reliable-horizon reward, step-saving reward, and stability regularization
 - training and evaluation configs for LIBERO, ManiSkill, Meta-World, and related embodied benchmarks
 
-## Key Ideas
+## 💡 Key Ideas
 
 ### 1. Intrinsic policy efficiency
 
@@ -57,7 +61,7 @@ VLA policies often produce less reliable predictions near the tail of an action 
 
 Even successful rollouts can contain unnecessary corrective actions. PolicyTrim encourages successful trajectories that reach the goal in fewer physical steps while discouraging fragile shortcuts that are not reproducible.
 
-## Two-Stage Training Workflow
+## 🔄 Two-Stage Training Workflow
 
 PolicyTrim uses a two-stage training procedure.
 
@@ -104,7 +108,7 @@ Expected effect:
 - redundant execution paths are compressed
 - task success remains stable while the required number of inference calls decreases
 
-## Code Structure
+## 📂 Code Structure
 
 - `examples/embodiment/config/`: training and evaluation configs
 - `examples/embodiment/run_embodiment.sh`: embodied training entry
@@ -113,7 +117,7 @@ Expected effect:
 - `rlinf/algorithms/utils.py`: efficiency reward, plan reward, and temporal stability penalty
 - `rlinf/models/embodiment/`: VLA model implementations
 
-## Installation
+## 🔧 Installation
 
 ### Install with uv
 
@@ -166,7 +170,7 @@ Depending on the selected model, simulator, and assets, you will typically also 
 - dataset or simulator asset paths
 - environment-specific variables such as `MUJOCO_GL=egl`
 
-## Quick Start
+## 🚀 Quick Start
 
 ### 1. Training
 
@@ -190,7 +194,7 @@ Use the embodied evaluation script:
 bash examples/embodiment/eval_embodiment.sh <config_name>
 ```
 
-## Method Mapping in Code
+## 🔍 Method Mapping in Code
 
 The main PolicyTrim mechanisms are implemented through the following components:
 
@@ -203,17 +207,17 @@ The main PolicyTrim mechanisms are implemented through the following components:
 - **group-anchored stability regularization**
   Configured by `algorithm.use_temporal_stability_penalty`
 
-## Citation and Acknowledgement
+## 📚 Citation
 
 If you find PolicyTrim helpful, please cite:
 
 ```bibtex
-@inproceedings{policytrim2026,
-  title     = {PolicyTrim: Boosting Intrinsic Policy Efficiency of Vision-Language-Action Models},
-  author    = {Xianghui Wang and Feng Chen and Wenbo Zhang and Hua Yan and Zixuan Wang and Changsheng Li and Yinjie Lei},
-  booktitle = {European Conference on Computer Vision (ECCV)},
-  year      = {2026}
+@inproceedings{wang2026policytrim,
+  title={PolicyTrim: Boosting Intrinsic Policy Efficiency of Vision-Language-Action Models},
+  author={Wang, Xianghui and Chen, Feng and Zhang, Wenbo and Yan, Hua and Wang, Zixuan and Li, Changsheng and Lei, Yinjie},
+  booktitle={European Conference on Computer Vision (ECCV)},
+  pages={93--110},
+  year={2026},
+  publisher={Springer}
 }
 ```
-
-This codebase builds on the RLinf embodied RL stack.
