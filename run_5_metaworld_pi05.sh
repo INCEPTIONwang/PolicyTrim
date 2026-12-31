@@ -11,8 +11,8 @@ fi
 cd "${REPO_ROOT}"
 
 if [[ ! -f "openpi-meta/bin/activate" ]]; then
-  echo "Missing venv: ${REPO_ROOT}/openai-meta/bin/activate" >&2
-  echo "Please create it first (or rename your existing venv to openai-meta)." >&2
+  echo "Missing venv: ${REPO_ROOT}/openpi-meta/bin/activate" >&2
+  echo "Please create openpi-meta first." >&2
   exit 1
 fi
 

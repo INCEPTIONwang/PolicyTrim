@@ -47,7 +47,6 @@ bash examples/embodiment/run_embodiment.sh maniskill_grpo_openvlaoft \
   "runner.save_interval=100" \
   "runner.resume_dir=null" \
   "runner.logger.logger_backends=[tensorboard]" \
-  "algorithm.reward_coef=5.0" \
   "algorithm.use_eff_reward=True" \
   "algorithm.eff_reward_coef=0.8" \
   "algorithm.eff_max_step=80" \

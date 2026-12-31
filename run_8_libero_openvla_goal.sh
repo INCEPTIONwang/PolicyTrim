@@ -32,6 +32,7 @@ bash examples/embodiment/run_embodiment.sh libero_goal_grpo_openvlaoft \
   "rollout.pipeline_stage_num=2" \
   "actor.model.model_path=models/RLinf-OpenVLAOFT-LIBERO-130" \
   "rollout.model.model_path=models/RLinf-OpenVLAOFT-LIBERO-130" \
+  "actor.model.unnorm_key=libero_130_no_noops_trajall" \
   "runner.max_epochs=400" \
   "runner.save_interval=100" \
   "runner.resume_dir=null" \

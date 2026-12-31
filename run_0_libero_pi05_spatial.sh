@@ -23,7 +23,7 @@ bash examples/embodiment/run_embodiment.sh libero_spatial_grpo_openpi_pi05 \
   "cluster.num_nodes=1" \
   "~cluster.component_placement" \
   "+cluster.component_placement={actor:0-7,rollout:4-7,env:0-3}" \
-  "rollout.pipeline_stage_num=2" \
+  "rollout.pipeline_stage_num=1" \
   "actor.model.model_path=models/RLinf-Pi05-PPO-LIBERO-130" \
   "rollout.model.model_path=models/RLinf-Pi05-PPO-LIBERO-130" \
   "runner.max_epochs=500" \

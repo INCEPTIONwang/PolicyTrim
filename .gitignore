@@ -16,6 +16,9 @@ logs/*
 outputs/*
 *.so
 .venv
+/openpi-venv/
+/openpi-meta/
+/openvlaoft-venv/
 .docs-venv
 uv.lock
 rlinf/envs/maniskill/assets

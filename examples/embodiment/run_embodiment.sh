@@ -1,7 +1,9 @@
 #! /bin/bash
 
+set -o pipefail
+
 export EMBODIED_PATH="$( cd "$(dirname "${BASH_SOURCE[0]}" )" && pwd )"
-export REPO_PATH=$(dirname $(dirname "$EMBODIED_PATH"))
+export REPO_PATH=$(dirname "$(dirname "$EMBODIED_PATH")")
 export SRC_FILE="${EMBODIED_PATH}/train_embodied_agent.py"
 
 export MUJOCO_GL="egl"

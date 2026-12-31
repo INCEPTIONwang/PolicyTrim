@@ -119,6 +119,10 @@ Expected effect:
 
 ## 🔧 Installation
 
+### Set up all three experiment environments
+
+Run `bash install_openpi_env.sh` from the PolicyTrim repository root to download the five model checkpoints and ManiSkill assets and create `openpi-venv`, `openvlaoft-venv`, and `openpi-meta` alongside the run scripts. A standalone copy of the installer uses a sibling `PolicyTrim/` directory and clones the repository there if needed.
+
 ### Install with uv
 
 This repository already includes a `uv`-based installation workflow. The recommended setup is to use `requirements/install.sh` to create an environment and install the required dependencies.
@@ -143,7 +147,7 @@ bash requirements/install.sh embodied --model openpi --env maniskill_libero --ve
 For OpenVLA-OFT:
 
 ```bash
-bash requirements/install.sh embodied --model openvla-oft --env maniskill_libero --venv openvla-oft-venv
+bash requirements/install.sh embodied --model openvla-oft --env maniskill_libero --venv openvlaoft-venv
 ```
 
 For GR00T:
@@ -155,7 +159,7 @@ bash requirements/install.sh embodied --model gr00t --env maniskill_libero --ven
 3. Activate the environment
 
 ```bash
-source .venv/openpi-venv/bin/activate
+source openpi-venv/bin/activate
 ```
 
 If you use a different `--venv` name, replace the path accordingly.
@@ -173,6 +177,8 @@ Depending on the selected model, simulator, and assets, you will typically also 
 ## 🚀 Quick Start
 
 ### 1. Training
+
+The numbered `run_*.sh` scripts use eight GPUs on one node (actor 0–7, rollout 4–7, environments 0–3). Run them with Bash from the repository root. For example, `bash run_0_libero_pi05_spatial.sh` uses 32 training environments across four environment workers, with one pipeline stage so each worker gets a full group of eight. The OpenVLA-OFT LIBERO scripts use the action statistics bundled with the LIBERO-130 checkpoint.
 
 Embodied training is launched through:
 

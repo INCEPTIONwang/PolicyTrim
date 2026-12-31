@@ -3,22 +3,28 @@
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-REPO_URL="https://github.com/INCEPTIONwang/Behavioreff.git"
-REPO_DIR="${SCRIPT_DIR}/Behavioreff"
+REPO_URL="https://github.com/INCEPTIONwang/PolicyTrim.git"
+REPO_DIR="${SCRIPT_DIR}"
 
 export PATH="${HOME}/.local/bin:${PATH}"
 
-echo "[1/8] Cloning repo if needed..."
-if [[ ! -d "${REPO_DIR}/.git" ]]; then
-  if ! command -v git >/dev/null 2>&1; then
-    echo "git not found. Please install git first." >&2
-    exit 1
+echo "[1/8] Locating PolicyTrim..."
+# Only a standalone script needs a checkout. Never clone inside a partial checkout.
+if [[ ! -e "${SCRIPT_DIR}/.git" && ! -e "${SCRIPT_DIR}/requirements/install.sh" &&
+      ! -e "${SCRIPT_DIR}/examples/embodiment/run_embodiment.sh" ]]; then
+  REPO_DIR="${SCRIPT_DIR}/PolicyTrim"
+  if [[ ! -e "${REPO_DIR}" ]]; then
+    git clone "${REPO_URL}" "${REPO_DIR}"
   fi
-  git clone "${REPO_URL}" "${REPO_DIR}"
-else
-  echo "Repo already exists: ${REPO_DIR}"
 fi
 
+for path in requirements/install.sh examples/embodiment/run_embodiment.sh rlinf/envs/maniskill/__init__.py pyproject.toml; do
+  if [[ ! -f "${REPO_DIR}/${path}" ]]; then
+    echo "Incomplete PolicyTrim checkout: missing ${REPO_DIR}/${path}" >&2
+    exit 1
+  fi
+done
+echo "Using PolicyTrim: ${REPO_DIR}"
 cd "${REPO_DIR}"
 
 if command -v python3 >/dev/null 2>&1; then
@@ -200,7 +206,7 @@ echo "Done."
 echo "Repo: ${REPO_DIR}"
 echo "Weights downloaded under: ${REPO_DIR}/models"
 echo "ManiSkill assets downloaded under: ${REPO_DIR}/rlinf/envs/maniskill/assets"
-echo "Activate with:"
+echo "Activate one environment from ${REPO_DIR}:"
 echo "  source openpi-venv/bin/activate"
 echo "  source openvlaoft-venv/bin/activate"
 echo "  source openpi-meta/bin/activate"
